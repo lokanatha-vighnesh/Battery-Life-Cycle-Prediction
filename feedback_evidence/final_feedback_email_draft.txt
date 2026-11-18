@@ -1,0 +1,28 @@
+Subject: Team 04 – I3 feedback checkpoint corrections and evidence
+
+Dear Instructor,
+
+We have prepared the 18 November feedback corrections for Team 04 – I3. The README now defines the research question, two core experiments, required 100-cycle attention/fusion analyses, horizon endpoints, and limits of the claims. Archived notebook labels are corrected, and notebook cells that could score or inspect test data have been disabled. The corrected run-log supplement preserves the original test-scoring flags and distinguishes the final corrected runs from superseded runs.
+
+The attached evidence includes the updated checkpoint report and item-by-item checklist; corrected run-log and compute-time tables; train/validation cycle-ID and voltage-grid checks; corrected 2-D CNN reference-run details; readiness and historical-result inventories; and environment/version provenance.
+
+No corrected test predictions, scores, or test bootstrap were produced. The historical test-output inventory records filenames and filesystem metadata only; historical result contents were not opened. I also need to disclose that, during initial workspace review, a pre-existing generated split-evidence table inadvertently displayed held-out test identifiers and target values. That information was not used for modeling, selection, scoring, or the evidence package, and no test prediction or metric contents were opened. Please advise if any additional protocol documentation is required for this accidental display.
+
+Some evidence remains unavailable and is labeled accordingly: source MATLAB struct and transfer records, parsing/compaction and peak temporary-storage measurements, the two instructor-flagged cell IDs, named component owners and independent reviewers, historically used package versions, hardware/peak-memory details not logged for the corrected reference run, and the missing Week-1/proposal/baseline run provenance. The workspace has no Git metadata; I will handle Git submission manually. No final test evaluation is included.
+
+Please confirm the two flagged cell IDs and provide the component owner and independent reviewer names if those assignments are required in the submitted report. If original acquisition files or missing historical run logs are available, I can incorporate them without changing the issued split or targets.
+
+Attachments:
+- feedback_evidence/updated_checkpoint_report.md
+- feedback_evidence/submission_checklist.csv
+- feedback_evidence/runlog_reconciliation_supplement_2026-11-18.csv
+- feedback_evidence/compute_time_reconciliation.csv
+- feedback_evidence/cycle_availability_train_val.csv
+- feedback_evidence/voltage_grid_resampling_checks_train_val.csv
+- feedback_evidence/reference_2d_cnn_run_evidence.csv
+- feedback_evidence/historical_test_output_inventory.csv
+- feedback_evidence/readiness_evidence.csv
+- feedback_evidence/environment_provenance.csv
+
+Sincerely,
+Team 04 – I3

@@ -2,9 +2,9 @@
 Merge the three batch-date CSV files separately for each cycle limit.
 
 Outputs:
-    battery_extracted/merged_cycles_10.csv
-    battery_extracted/merged_cycles_30.csv
-    battery_extracted/merged_cycles_100.csv
+    data/compact/merged_cycles/merged_cycles_10.csv
+    data/compact/merged_cycles/merged_cycles_30.csv
+    data/compact/merged_cycles/merged_cycles_100.csv
 
 Original CSV files remain unchanged.
 """
@@ -13,13 +13,16 @@ import sys
 import pandas as pd
 
 BASE_DIR = Path(__file__).resolve().parent
-INPUT_DIR = BASE_DIR / "battery_extracted"
+PROJECT_ROOT = BASE_DIR.parent
+INPUT_DIR = PROJECT_ROOT / "data" / "raw" / "battery_extracted"
+OUTPUT_DIR = PROJECT_ROOT / "data" / "compact" / "merged_cycles"
 CYCLE_LIMITS = [10, 30, 100]
 
 
 def main():
     if not INPUT_DIR.is_dir():
         raise FileNotFoundError(f"Input folder not found: {INPUT_DIR}")
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     for limit in CYCLE_LIMITS:
         folder = INPUT_DIR / f"cycles_{limit}"
@@ -51,7 +54,7 @@ def main():
             print(f"Read {csv_file.name}: {len(df):,} rows")
 
         merged = pd.concat(frames, ignore_index=True)
-        output_file = INPUT_DIR / f"merged_cycles_{limit}.csv"
+        output_file = OUTPUT_DIR / f"merged_cycles_{limit}.csv"
         merged.to_csv(output_file, index=False)
 
         print(

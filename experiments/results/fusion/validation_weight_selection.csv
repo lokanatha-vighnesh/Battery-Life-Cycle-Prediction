@@ -1,0 +1,2 @@
+cnn_weight,elastic_net_weight,val_RMSE
+0.75,0.25,227.24067173008652

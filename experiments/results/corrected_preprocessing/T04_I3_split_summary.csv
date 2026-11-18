@@ -1,0 +1,5 @@
+start_batch,n_cells,hash_train,hash_val,hash_test,issued_train,issued_val,issued_test,different_from_issued
+2017-05-12,41,24,8,9,24,8,9,0
+2017-06-30,43,25,8,10,25,8,10,0
+2018-04-12,44,26,8,10,26,8,10,0
+TOTAL,128,75,24,29,75,24,29,0

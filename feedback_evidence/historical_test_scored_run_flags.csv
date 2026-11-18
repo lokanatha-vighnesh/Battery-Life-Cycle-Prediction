@@ -1,0 +1,20 @@
+run_id,date,commit,component,condition,test_scored,source_file,reconciliation_status
+dbbe400d-5541-4e0c-a88a-b61eb36dfb79,2026-11-04T19:55:38+05:30,,Mean-life,horizon=10;prediction=training_target_mean,True,T04_I3_runlog.csv,Historical test-scored run; superseded for corrected claims.
+ee7dc268-e3e1-45eb-a7a5-2e86fb53f184,2026-11-04T19:55:38+05:30,,Mean-life,horizon=30;prediction=training_target_mean,True,T04_I3_runlog.csv,Historical test-scored run; superseded for corrected claims.
+8531b2ef-8b1e-453b-9bb0-33c88b6ac488,2026-11-04T19:55:38+05:30,,Mean-life,horizon=100;prediction=training_target_mean,True,T04_I3_runlog.csv,Historical test-scored run; superseded for corrected claims.
+2ee2bb91-8d40-4de0-aa84-416e7cfae4ec,2026-11-04T19:56:04+05:30,,Elastic-Net,horizon=10;alpha=0.01;l1_ratio=0.5;selection=validation_RMSE,True,T04_I3_runlog.csv,Historical test-scored run; superseded for corrected claims.
+fad4404d-63ca-4c5c-a54c-ee0621895024,2026-11-04T19:56:25+05:30,,Elastic-Net,horizon=30;alpha=0.01;l1_ratio=0.5;selection=validation_RMSE,True,T04_I3_runlog.csv,Historical test-scored run; superseded for corrected claims.
+794e74c5-4864-4c66-bc4c-8dc686f0e7e0,2026-11-04T19:56:43+05:30,,Elastic-Net,horizon=100;alpha=0.001;l1_ratio=1.0;selection=validation_RMSE,True,T04_I3_runlog.csv,Historical test-scored run; superseded for corrected claims.
+b1d7b39d-2f4c-4f1e-a382-8c7cca79706d,2026-11-04T20:01:09+05:30,,cnn_1d_10,horizon=10;kind=standard;batch_size=16;lr=0.001,True,T04_I3_runlog.csv,Historical test-scored run; superseded for corrected claims.
+816b594e-1a6f-4d05-9d5d-7675f1af44ca,2026-11-04T20:01:14+05:30,,cnn_1d_30,horizon=30;kind=standard;batch_size=16;lr=0.001,True,T04_I3_runlog.csv,Historical test-scored run; superseded for corrected claims.
+d517e462-78f9-4b7d-9e3f-26577744861c,2026-11-04T20:01:19+05:30,,cnn_1d_100,horizon=100;kind=standard;batch_size=16;lr=0.001,True,T04_I3_runlog.csv,Historical test-scored run; superseded for corrected claims.
+2178c56c-c002-4d1e-bdc7-3543762b94e3,2026-11-04T20:01:21+05:30,,cnn_2d_100,horizon=100;kind=image;batch_size=16;lr=0.001,True,T04_I3_runlog.csv,Historical test-scored run; superseded for corrected claims.
+da2246ac-c8ba-43ed-a0ff-8a6d8cd2a77b,2026-11-04T20:02:36+05:30,,temporal_attention_10,horizon=10;kind=standard;batch_size=16;lr=0.001,True,T04_I3_runlog.csv,Historical test-scored run; superseded for corrected claims.
+3781336b-3b0c-4ce0-9267-d5add0e16b99,2026-11-04T20:02:41+05:30,,temporal_attention_30,horizon=30;kind=standard;batch_size=16;lr=0.001,True,T04_I3_runlog.csv,Historical test-scored run; superseded for corrected claims.
+011d5a5f-e681-403d-b47d-4dcf5bd06b9f,2026-11-04T20:02:45+05:30,,temporal_attention_100,horizon=100;kind=standard;batch_size=16;lr=0.001,True,T04_I3_runlog.csv,Historical test-scored run; superseded for corrected claims.
+66d01820-abfe-4100-b9c4-66d6b0f062c8,2026-11-04T20:02:49+05:30,,no_attention_10,horizon=10;kind=standard;batch_size=16;lr=0.001,True,T04_I3_runlog.csv,Historical test-scored run; superseded for corrected claims.
+7a9ab0cf-e166-431f-bc87-a1f6c72b2fee,2026-11-04T20:02:53+05:30,,no_attention_30,horizon=30;kind=standard;batch_size=16;lr=0.001,True,T04_I3_runlog.csv,Historical test-scored run; superseded for corrected claims.
+ca3c0961-2a19-4af7-b03d-40770d23282c,2026-11-04T20:02:56+05:30,,no_attention_100,horizon=100;kind=standard;batch_size=16;lr=0.001,True,T04_I3_runlog.csv,Historical test-scored run; superseded for corrected claims.
+863fef03-8351-46a6-af72-acfc5a184771,2026-11-04T20:03:03+05:30,,CNN + Elastic-Net fusion,horizon=10;batch_size=16;fusion_max_epochs=500,True,T04_I3_runlog.csv,Historical test-scored run; superseded for corrected claims.
+de9ecf3e-156c-4c7d-960b-125bda5fd2a1,2026-11-04T20:03:04+05:30,,CNN + Elastic-Net fusion,horizon=30;batch_size=16;fusion_max_epochs=500,True,T04_I3_runlog.csv,Historical test-scored run; superseded for corrected claims.
+e229fce2-63a1-489a-8945-5886a2f7c68d,2026-11-04T20:03:04+05:30,,CNN + Elastic-Net fusion,horizon=100;batch_size=16;fusion_max_epochs=500,True,T04_I3_runlog.csv,Historical test-scored run; superseded for corrected claims.

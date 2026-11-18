@@ -1,0 +1,51 @@
+path,artifact_kind_by_filename,bytes,last_modified_filesystem_time,contents_opened,note
+results/previous_runs/assistant_attempts/uncertainty_fusion/paired_bootstrap_1000_draws.csv,bootstrap-named artifact; partition requires provenance,200624,2026-11-17 19:39:28,False,Filename/stat inventory only; contents not read.
+results/previous_runs/assistant_attempts/uncertainty_fusion/paired_bootstrap_summary.csv,bootstrap-named artifact; partition requires provenance,887,2026-11-17 19:39:28,False,Filename/stat inventory only; contents not read.
+results/previous_runs/baseline_archive/results/baseline_test_results.csv,test-named metrics/results artifact,626,2026-11-01 19:13:38,False,Filename/stat inventory only; contents not read.
+results/previous_runs/experiments_results/experiment_1/elastic_net_100_test_predictions.csv,test-named prediction artifact,2203,2026-11-09 17:33:04,False,Filename/stat inventory only; contents not read.
+results/previous_runs/experiments_results/experiment_1/elastic_net_10_test_predictions.csv,test-named prediction artifact,2169,2026-11-09 17:32:30,False,Filename/stat inventory only; contents not read.
+results/previous_runs/experiments_results/experiment_1/elastic_net_30_test_predictions.csv,test-named prediction artifact,2173,2026-11-09 17:32:48,False,Filename/stat inventory only; contents not read.
+results/previous_runs/experiments_results/experiment_1/experiment_1_test_comparison.csv,test-named metrics/results artifact,1120,2026-11-09 17:33:16,False,Filename/stat inventory only; contents not read.
+results/previous_runs/experiments_results/experiment_1/mean_life_100_test_predictions.csv,test-named prediction artifact,2048,2026-11-09 17:32:08,False,Filename/stat inventory only; contents not read.
+results/previous_runs/experiments_results/experiment_1/mean_life_10_test_predictions.csv,test-named prediction artifact,2019,2026-11-09 17:32:08,False,Filename/stat inventory only; contents not read.
+results/previous_runs/experiments_results/experiment_1/mean_life_30_test_predictions.csv,test-named prediction artifact,2019,2026-11-09 17:32:08,False,Filename/stat inventory only; contents not read.
+results/previous_runs/experiments_results/experiment_1/no_attention_cnn_100_test_predictions.csv,test-named prediction artifact,2436,2026-11-09 17:33:16,False,Filename/stat inventory only; contents not read.
+results/previous_runs/experiments_results/experiment_1/no_attention_cnn_10_test_predictions.csv,test-named prediction artifact,2400,2026-11-09 17:33:09,False,Filename/stat inventory only; contents not read.
+results/previous_runs/experiments_results/experiment_1/no_attention_cnn_30_test_predictions.csv,test-named prediction artifact,2409,2026-11-09 17:33:13,False,Filename/stat inventory only; contents not read.
+results/previous_runs/experiments_results/experiment_2/paired_bootstrap_1000_draws.csv,bootstrap-named artifact; partition requires provenance,191661,2026-11-09 18:09:48,False,Filename/stat inventory only; contents not read.
+results/previous_runs/experiments_results/experiment_2/paired_bootstrap_distributions.png,bootstrap-named artifact; partition requires provenance,156370,2026-11-09 18:09:48,False,Filename/stat inventory only; contents not read.
+results/previous_runs/experiments_results/experiment_2/paired_bootstrap_summary.csv,bootstrap-named artifact; partition requires provenance,401,2026-11-09 18:09:48,False,Filename/stat inventory only; contents not read.
+results/previous_runs/legacy_processed/battery_images_100_test.npy,test-named processed-data/artifact,11600128,2026-11-04 12:46:33,False,Filename/stat inventory only; contents not read.
+results/previous_runs/legacy_processed/normalized_100_test.npz,test-named processed-data/artifact,10134972,2026-11-04 12:46:37,False,Filename/stat inventory only; contents not read.
+results/previous_runs/legacy_processed/normalized_10_test.npz,test-named processed-data/artifact,1111334,2026-11-04 12:46:34,False,Filename/stat inventory only; contents not read.
+results/previous_runs/legacy_processed/normalized_30_test.npz,test-named processed-data/artifact,3094892,2026-11-04 12:46:35,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/baselines/baseline_test_comparison.csv,test-named metrics/results artifact,752,2026-11-04 14:26:43,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/baselines/elastic_net_100_test_predictions.csv,test-named prediction artifact,2068,2026-11-04 14:26:43,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/baselines/elastic_net_10_test_predictions.csv,test-named prediction artifact,2075,2026-11-04 14:26:04,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/baselines/elastic_net_30_test_predictions.csv,test-named prediction artifact,2071,2026-11-04 14:26:25,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/baselines/mean_life_100_test_predictions.csv,test-named prediction artifact,1524,2026-11-04 14:25:38,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/baselines/mean_life_10_test_predictions.csv,test-named prediction artifact,1524,2026-11-04 14:25:38,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/baselines/mean_life_30_test_predictions.csv,test-named prediction artifact,1524,2026-11-04 14:25:38,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/deep_learning/all_deep_learning_test_metrics.csv,test-named metrics/results artifact,1305,2026-11-04 14:33:04,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/deep_learning/cnn_1d_100_100_test_predictions.csv,test-named prediction artifact,1643,2026-11-04 14:31:21,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/deep_learning/cnn_1d_10_10_test_predictions.csv,test-named prediction artifact,1648,2026-11-04 14:31:14,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/deep_learning/cnn_1d_30_30_test_predictions.csv,test-named prediction artifact,1655,2026-11-04 14:31:19,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/deep_learning/cnn_1d_test_metrics.csv,test-named metrics/results artifact,306,2026-11-04 14:31:21,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/deep_learning/cnn_2d_100_100_test_predictions.csv,test-named prediction artifact,1655,2026-11-04 14:32:36,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/deep_learning/cnn_2d_test_metrics.csv,test-named metrics/results artifact,134,2026-11-04 14:32:36,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/deep_learning/fusion_cnn_enet_100_test_predictions.csv,test-named prediction artifact,1547,2026-11-04 14:33:04,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/deep_learning/fusion_cnn_enet_10_test_predictions.csv,test-named prediction artifact,1572,2026-11-04 14:33:03,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/deep_learning/fusion_cnn_enet_30_test_predictions.csv,test-named prediction artifact,1556,2026-11-04 14:33:04,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/deep_learning/fusion_test_metrics.csv,test-named metrics/results artifact,352,2026-11-04 14:33:04,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/deep_learning/no_attention_100_100_test_predictions.csv,test-named prediction artifact,1648,2026-11-04 14:33:03,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/deep_learning/no_attention_10_10_test_predictions.csv,test-named prediction artifact,1642,2026-11-04 14:32:53,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/deep_learning/no_attention_30_30_test_predictions.csv,test-named prediction artifact,1654,2026-11-04 14:32:56,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/deep_learning/no_attention_test_metrics.csv,test-named metrics/results artifact,350,2026-11-04 14:33:03,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/deep_learning/temporal_attention_100_100_test_predictions.csv,test-named prediction artifact,1649,2026-11-04 14:32:49,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/deep_learning/temporal_attention_100_test_weights.csv,test-named attention/weight artifact,147156,2026-11-04 14:32:49,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/deep_learning/temporal_attention_10_10_test_predictions.csv,test-named prediction artifact,1646,2026-11-04 14:32:41,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/deep_learning/temporal_attention_10_test_weights.csv,test-named attention/weight artifact,14251,2026-11-04 14:32:49,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/deep_learning/temporal_attention_30_30_test_predictions.csv,test-named prediction artifact,1646,2026-11-04 14:32:45,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/deep_learning/temporal_attention_30_test_weights.csv,test-named attention/weight artifact,43466,2026-11-04 14:32:49,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/deep_learning/temporal_attention_test_metrics.csv,test-named metrics/results artifact,353,2026-11-04 14:32:49,False,Filename/stat inventory only; contents not read.
+results/previous_runs/original_results/deep_learning/test_rmse_bootstrap_ci.csv,bootstrap-named artifact; partition requires provenance,1336,2026-11-04 14:33:07,False,Filename/stat inventory only; contents not read.

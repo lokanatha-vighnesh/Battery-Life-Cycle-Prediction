@@ -1,0 +1,13 @@
+package,observed_version_now,corrected_training_run_version,pin_status
+numpy,2.5.4,Unavailable: not recorded with run.,Not pinned as historical provenance is unverified.
+pandas,2.3.3,Unavailable: not recorded with run.,Not pinned as historical provenance is unverified.
+scikit-learn,1.7.2,Unavailable: not recorded with run.,Not pinned as historical provenance is unverified.
+joblib,1.5.2,Unavailable: not recorded with run.,Not pinned as historical provenance is unverified.
+matplotlib,3.10.3,Unavailable: not recorded with run.,Not pinned as historical provenance is unverified.
+torch,2.12.0,Unavailable: not recorded with run.,Not pinned as historical provenance is unverified.
+nbformat,5.10.4,Unavailable: not recorded with run.,Not pinned as historical provenance is unverified.
+nbclient,0.10.2,Unavailable: not recorded with run.,Not pinned as historical provenance is unverified.
+h5py,3.15.1,Unavailable: not recorded with run.,Not pinned as historical provenance is unverified.
+python-docx,1.2.0,Unavailable: not recorded with run.,Not pinned as historical provenance is unverified.
+Python,3.13.5,Unavailable: not recorded with run.,Not pinned as historical provenance is unverified.
+MATLAB,MATLAB Live Editor metadata in data_preprocessing.mlx identifies R2025a; execution version not verified.,Unavailable: no run-time version record.,Document metadata only; not evidence of the extraction run-time version.

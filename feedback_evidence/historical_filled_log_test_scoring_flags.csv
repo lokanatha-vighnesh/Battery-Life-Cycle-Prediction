@@ -1,0 +1,70 @@
+run_id,component,condition,test_scored,record_type,scoring_date,commit
+baseline_combined_results_001,Elastic-Net baseline,10 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+baseline_combined_results_002,Mean-life baseline,10 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+baseline_combined_results_003,Elastic-Net baseline,30 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+baseline_combined_results_004,Mean-life baseline,30 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+baseline_combined_results_005,Elastic-Net baseline,100 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+baseline_combined_results_006,Mean-life baseline,100 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+baseline_test_results_001,Elastic-Net baseline,10 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+baseline_test_results_002,Mean-life baseline,10 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+baseline_test_results_003,Elastic-Net baseline,30 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+baseline_test_results_004,Mean-life baseline,30 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+baseline_test_results_005,Elastic-Net baseline,100 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+baseline_test_results_006,Mean-life baseline,100 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+baseline_test_comparison_001,Mean-life baseline,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+baseline_test_comparison_002,Mean-life baseline,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+baseline_test_comparison_003,Mean-life baseline,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+baseline_test_comparison_004,Elastic-Net baseline,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+baseline_test_comparison_005,Elastic-Net baseline,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+baseline_test_comparison_006,Elastic-Net baseline,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+elastic_net_100_test_predictions_001,Elastic-Net baseline,100 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+elastic_net_10_test_predictions_001,Elastic-Net baseline,10 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+elastic_net_30_test_predictions_001,Elastic-Net baseline,30 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+elastic_net_metrics_003,Elastic-Net baseline,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+elastic_net_metrics_006,Elastic-Net baseline,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+elastic_net_metrics_009,Elastic-Net baseline,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+mean_life_100_test_predictions_001,Mean-life baseline,100 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+mean_life_10_test_predictions_001,Mean-life baseline,10 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+mean_life_30_test_predictions_001,Mean-life baseline,30 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+mean_life_metrics_003,Mean-life baseline,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+mean_life_metrics_006,Mean-life baseline,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+mean_life_metrics_009,Mean-life baseline,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+all_deep_learning_test_metrics_001,1D CNN,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+all_deep_learning_test_metrics_002,1D CNN,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+all_deep_learning_test_metrics_003,1D CNN,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+all_deep_learning_test_metrics_004,2D CNN,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+all_deep_learning_test_metrics_005,Temporal-attention CNN,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+all_deep_learning_test_metrics_006,Temporal-attention CNN,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+all_deep_learning_test_metrics_007,Temporal-attention CNN,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+all_deep_learning_test_metrics_008,Temporal-attention CNN,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+all_deep_learning_test_metrics_009,Temporal-attention CNN,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+all_deep_learning_test_metrics_010,Temporal-attention CNN,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+all_deep_learning_test_metrics_011,Elastic-Net baseline,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+all_deep_learning_test_metrics_012,Elastic-Net baseline,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+all_deep_learning_test_metrics_013,Elastic-Net baseline,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+cnn_1d_100_100_test_predictions_001,1D CNN,100 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+cnn_1d_10_10_test_predictions_001,1D CNN,10 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+cnn_1d_30_30_test_predictions_001,1D CNN,30 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+cnn_1d_test_metrics_001,1D CNN,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+cnn_1d_test_metrics_002,1D CNN,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+cnn_1d_test_metrics_003,1D CNN,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+cnn_2d_100_100_test_predictions_001,2D CNN,100 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+cnn_2d_test_metrics_001,2D CNN,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+fusion_cnn_enet_100_test_predictions_001,Elastic-Net baseline,100 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+fusion_cnn_enet_10_test_predictions_001,Elastic-Net baseline,10 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+fusion_cnn_enet_30_test_predictions_001,Elastic-Net baseline,30 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+fusion_test_metrics_001,Elastic-Net baseline,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+fusion_test_metrics_002,Elastic-Net baseline,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+fusion_test_metrics_003,Elastic-Net baseline,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+no_attention_100_100_test_predictions_001,Temporal-attention CNN,100 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+no_attention_10_10_test_predictions_001,Temporal-attention CNN,10 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+no_attention_30_30_test_predictions_001,Temporal-attention CNN,30 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+no_attention_test_metrics_001,Temporal-attention CNN,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+no_attention_test_metrics_002,Temporal-attention CNN,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+no_attention_test_metrics_003,Temporal-attention CNN,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+temporal_attention_100_100_test_predictions_001,Temporal-attention CNN,100 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+temporal_attention_10_10_test_predictions_001,Temporal-attention CNN,10 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+temporal_attention_30_30_test_predictions_001,Temporal-attention CNN,30 cycles,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+temporal_attention_test_metrics_001,Temporal-attention CNN,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+temporal_attention_test_metrics_002,Temporal-attention CNN,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.
+temporal_attention_test_metrics_003,Temporal-attention CNN,,True,Legacy artifact-level flag; not a dated run ID.,Unavailable in this source.,Unavailable in this source.

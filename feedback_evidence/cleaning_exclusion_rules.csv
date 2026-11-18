@@ -1,0 +1,8 @@
+identifier_type,identifier,batch_date,source_note
+barcode,el150800460486,2017-05-12,Listed in clean_merged_files.py REMOVE_BARCODES.
+barcode,el150800460514,2017-05-12,Listed in clean_merged_files.py REMOVE_BARCODES.
+barcode,el150800464977,2017-05-12,Listed in clean_merged_files.py REMOVE_BARCODES.
+barcode,el150800460623,2017-05-12,Listed in clean_merged_files.py REMOVE_BARCODES.
+barcode,el150800464865,2017-05-12,Listed in clean_merged_files.py REMOVE_BARCODES.
+channel_id,13;19;21;22;31,2017-05-12,Listed in clean_merged_files.py REMOVE_CHANNELS_BY_DATE.
+channel_id,33;41,2018-04-12,Listed in clean_merged_files.py REMOVE_CHANNELS_BY_DATE.

@@ -3,7 +3,8 @@ import pandas as pd
 import shutil
 
 # Folder containing the merged CSV files
-DATA_DIR = Path("merged_cycles")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = PROJECT_ROOT / "data" / "compact" / "merged_cycles"
 
 FILES = [
     DATA_DIR / "merged_cycles_10.csv",
@@ -65,7 +66,7 @@ def main():
 
         # Rule 1: Remove specified barcodes only from 2017-05-12
         remove_by_barcode = (
-            dates.eq("2017-06-30")
+            dates.eq("2017-05-12")
             & barcodes.isin(REMOVE_BARCODES)
         )
 
@@ -105,14 +106,14 @@ def main():
 
         # Verify barcode exclusions
         remaining_barcodes = (
-            cleaned_df["batch_date"].str.strip().eq("2017-06-30")
+            cleaned_df["batch_date"].str.strip().eq("2017-05-12")
             & cleaned_df["barcode"].str.strip().str.lower().isin(
                 REMOVE_BARCODES
             )
         ).sum()
 
         print(
-            "Excluded barcodes remaining in 2017-06-30:",
+            "Excluded barcodes remaining in 2017-05-12:",
             int(remaining_barcodes)
         )
 

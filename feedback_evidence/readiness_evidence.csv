@@ -1,0 +1,12 @@
+readiness_item,evidence_or_status,source
+Issued pool,"128 cells; 75 train, 24 validation, 29 test.",experiments/results/corrected_preprocessing/T04_I3_split_summary.csv
+Batch counts,"41 (2017-05-12), 43 (2017-06-30), 44 (2018-04-12).",experiments/results/corrected_preprocessing/T04_I3_split_summary.csv
+Hash split verification,0 differences from issued assignments in the existing split summary.,experiments/results/corrected_preprocessing/T04_I3_split_summary.csv
+Cleaning exclusions,"Source code names five batch-specific barcode exclusions and channel exclusions {13,19,21,22,31} for 2017-05-12 and {33,41} for 2018-04-12; no mapping to the instructor's two flagged cells is recorded.",data_processing_src/clean_merged_files.py
+Two flagged cell IDs,Unavailable in surviving project evidence; not inferred from cleaning rules.,Not recoverable.
+Acquisition route,Extraction notebook expects three MATLAB struct files under data/raw/mat_structs and writes battery_extracted CSVs; source MAT files are absent.,data_processing_src/data_cycles_extraction.ipynb
+MATLAB version,MATLAB Live Editor metadata in data_preprocessing.mlx identifies R2025a; the extraction/run-time version is not independently recorded.,data_processing_src/data_preprocessing.mlx
+Source transfer size,Not measured; source MAT files and transfer records absent.,Not measured.
+Temporary storage peak,Not measured; no process/disk monitoring record.,Not measured.
+Retained sizes,See retained_data_size_evidence.csv; filesystem sizes do not establish original transfer or peak temporary size.,feedback_evidence/retained_data_size_evidence.csv
+Owner/reviewer names,Not present in the workspace; named owners and independent reviewers cannot be assigned without team names.,External confirmation required.

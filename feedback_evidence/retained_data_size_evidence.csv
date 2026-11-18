@@ -1,0 +1,4 @@
+area,file_count,retained_bytes_at_audit,measurement
+data/raw/battery_extracted,9,3128332242,Filesystem metadata; contents not opened by this measurement.
+data/compact,15,8859394752,Filesystem metadata; contents not opened by this measurement.
+data/processed,12,88492839,Filesystem metadata; contents not opened by this measurement.

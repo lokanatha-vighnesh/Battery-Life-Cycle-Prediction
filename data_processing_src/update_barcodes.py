@@ -31,12 +31,14 @@ import pandas as pd
 
 # ---------- CONFIGURATION ----------
 BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = BASE_DIR / "battery_extracted"
+PROJECT_ROOT = BASE_DIR.parent
+DATA_ROOT = PROJECT_ROOT / "data" / "raw"
+OUTPUT_DIR = DATA_ROOT / "battery_extracted"
 
 # The script checks these mapping filenames in order.
 MAPPING_CANDIDATES = [
-    BASE_DIR / "battery_barcodes.csv",
-    BASE_DIR / "battery_barcodes(1).csv",
+    DATA_ROOT / "battery_barcodes.csv",
+    DATA_ROOT / "battery_barcodes(1).csv",
 ]
 
 CYCLE_FOLDERS = ["cycles_10", "cycles_30", "cycles_100"]

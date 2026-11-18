@@ -6,11 +6,12 @@ import pandas as pd
 # CONFIGURATION
 # ============================================================
 
-BASE_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-SPLIT_FILE = Path(r"C:\Users\lokan\Document\DL\Weekly_Bundles\Release_Bundle_RevD2\Release_Bundle_RevD2\I3\I3_cell_split.csv")
-MERGED_DIR = BASE_DIR / "merged_cycles"
-OUTPUT_DIR = BASE_DIR / "split files"
+SPLIT_FILE = PROJECT_ROOT / "I3_cell_split.csv"
+TARGET_FILE = PROJECT_ROOT / "I3_cycle_life_targets.csv"
+MERGED_DIR = PROJECT_ROOT / "data" / "compact" / "merged_cycles"
+OUTPUT_DIR = PROJECT_ROOT / "data" / "compact" / "split_files"
 
 DATASETS = {
     10: MERGED_DIR / "merged_cycles_10.csv",
@@ -86,6 +87,67 @@ split_df = split_df.drop_duplicates(subset="cell")
 
 # Build barcode-to-split mapping.
 cell_to_split = split_df.set_index("cell")["part"].to_dict()
+
+if not TARGET_FILE.exists():
+    raise FileNotFoundError(f"Cycle-life target file not found: {TARGET_FILE}")
+
+targets_df = pd.read_csv(TARGET_FILE, dtype=str)
+required_target_columns = {"cell", "part", "cycle_life_target"}
+if not required_target_columns.issubset(targets_df.columns):
+    raise ValueError(
+        "I3_cycle_life_targets.csv must contain 'cell', 'part', "
+        "and 'cycle_life_target' columns."
+    )
+
+targets_df["cell"] = (
+    targets_df["cell"].fillna("").str.strip().str.upper()
+)
+targets_df["part"] = (
+    targets_df["part"].fillna("").str.strip().str.lower()
+)
+targets_df["cycle_life_target"] = pd.to_numeric(
+    targets_df["cycle_life_target"], errors="coerce"
+)
+
+if (
+    targets_df["cell"].eq("").any()
+    or targets_df["cycle_life_target"].isna().any()
+    or (targets_df["cycle_life_target"] <= 0).any()
+):
+    raise ValueError("Cycle-life targets contain invalid cells or values.")
+
+if targets_df["cell"].duplicated().any():
+    duplicates = targets_df.loc[
+        targets_df["cell"].duplicated(keep=False), "cell"
+    ].unique().tolist()
+    raise ValueError(
+        f"Duplicate cell targets in I3_cycle_life_targets.csv: {duplicates}"
+    )
+
+target_split_mismatch = targets_df.merge(
+    split_df[["cell", "part"]],
+    on="cell",
+    how="left",
+    suffixes=("_target", "_split"),
+)
+if (
+    target_split_mismatch["part_split"].isna().any()
+    or target_split_mismatch["part_target"].ne(
+        target_split_mismatch["part_split"]
+    ).any()
+):
+    raise ValueError(
+        "I3_cycle_life_targets.csv split labels do not match "
+        "I3_cell_split.csv."
+    )
+
+cell_to_target = targets_df.set_index("cell")["cycle_life_target"].to_dict()
+missing_targets = sorted(set(cell_to_split) - set(cell_to_target))
+if missing_targets:
+    raise ValueError(
+        "Cycle-life targets are missing for split cells: "
+        f"{missing_targets[:10]}"
+    )
 
 print("=" * 65)
 print("CELL SPLIT SUMMARY")
@@ -173,6 +235,8 @@ for cycle_count, input_file in DATASETS.items():
 
     # Report cell counts and create each split.
     assigned_rows = 0
+    horizon_output_dir = OUTPUT_DIR / f"{cycle_count}_cycles_split"
+    horizon_output_dir.mkdir(parents=True, exist_ok=True)
 
     for split_name in SPLITS:
 
@@ -185,9 +249,18 @@ for cycle_count, input_file in DATASETS.items():
             columns=["_normalized_barcode", "_split"],
             inplace=True,
         )
+        split_data["cycle_life"] = normalized_barcode.loc[
+            split_data.index
+        ].map(cell_to_target)
+
+        if split_data["cycle_life"].isna().any():
+            raise RuntimeError(
+                f"Official targets are missing from {split_name} output "
+                f"for horizon {cycle_count}."
+            )
 
         output_file = (
-            OUTPUT_DIR
+            horizon_output_dir
             / f"cycles_{cycle_count}_{split_name}.csv"
         )
 

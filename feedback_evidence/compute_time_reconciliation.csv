@@ -1,0 +1,15 @@
+stage,value_seconds_or_percent,measurement_status,notes
+Acquisition/download,,Unavailable,MATLAB source files and transfer records absent.
+MATLAB parsing/extraction,,Unavailable,No parser-stage timing record survives.
+Compaction/merge/cleaning,,Unavailable,No stage timing record survives.
+Corrected preprocessing,252.79748110007495,Measured run-log record,Includes corrected train/validation preprocessing; no test partition.
+Corrected neural fits,39.41817650012672,Measured and matched to current run IDs,Five corrected fit durations; see current_neural_artifact_evidence.csv.
+Corrected Elastic-Net fits,0.0452938000671564,Measured and matched to current run IDs,"Three six-candidate, training-only fits; see current_elastic_net_artifact_evidence.csv."
+Standalone validation inference/analysis,0.5036735999165102,Measured run-log records,Validation horizon sweep and 100-cycle fusion-weight selection only.
+Historical test-scored fit time,179.024,Measured historical run-log sum,Superseded; test_scored=True flags retained; historical inference time is not separated.
+Earlier corrected candidate fit time,128.09824439999647,Measured historical run-log sum,Superseded 02:00-02:02 corrected candidate runs; test_scored=False.
+Historical neural/attention/fusion fit subset,113.89869999999999,Measured historical run-log sum,Subset of the historical test-scored fit time; not additive.
+Historical test inference/scoring time,,Unavailable,Not separated from fit time in logs; no test outputs opened.
+Known measured subtotal / lower bound,599.8868694001818,Partial lower bound,"Excludes unavailable acquisition, parsing, compaction, temporary-storage, and historical inference time."
+24-hour budget consumed by known subtotal,0.6943135062502105,Partial lower-bound percentage,Not a complete projection; unmeasured components prevent a defensible total estimate.
+24-hour budget remaining / total projection,,Unavailable,Cannot project total reliably from incomplete timings; no additional test scoring or training performed.

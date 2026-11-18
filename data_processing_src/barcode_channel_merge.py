@@ -8,9 +8,10 @@ import pandas as pd
 # Configuration
 # --------------------------------------------------
 
-DATA_DIR = Path("merged_cycles")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = PROJECT_ROOT / "data" / "compact" / "merged_cycles"
 
-MAPPING_FILE = Path("battery_channel_barcode_mapping.csv")
+MAPPING_FILE = PROJECT_ROOT / "data" / "raw" / "battery_channel_barcode_mapping.csv"
 
 MERGED_FILES = [
     DATA_DIR / "merged_cycles_10.csv",
