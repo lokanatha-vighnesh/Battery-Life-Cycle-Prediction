@@ -1,0 +1,4 @@
+horizon_cycles,observed_delta_RMSE,bootstrap_interval,interpretation
+10,48.598962060609836,"[-66.886, 136.899]",Interval includes zero; evidence is inconclusive.
+30,15.471474033489471,"[-58.463, 79.473]",Interval includes zero; evidence is inconclusive.
+100,103.3106281762124,"[41.297, 159.262]",Elastic Net has lower RMSE; interval excludes zero.

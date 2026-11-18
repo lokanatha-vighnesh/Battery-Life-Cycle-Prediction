@@ -1,0 +1,4 @@
+run_id,date,component,condition,seed,n_train,elapsed_s,val_metric,val_value,test_scored,candidate_fits,refit_fits
+86d8e1ea-68a2-4afc-8323-84f128b207b8,2026-11-18T01:11:46.304650+05:30,Elastic-Net,horizon=10;classical_search+refit;selection=validation_RMSE,22,99,110.00298479996854,RMSE_cycles,376.5883974826278,False,24,1
+abf2aff2-a848-4b6b-94c3-a03604fd9fcb,2026-11-18T01:12:08.485636+05:30,Elastic-Net,horizon=30;classical_search+refit;selection=validation_RMSE,22,99,22.128935499989893,RMSE_cycles,295.4287373861284,False,24,1
+407377c7-dbf0-490d-8fb5-e2faed644bb0,2026-11-18T01:12:27.983909+05:30,Elastic-Net,horizon=100;classical_search+refit;selection=validation_RMSE,22,99,19.469375500048045,RMSE_cycles,165.49266553925594,False,24,1

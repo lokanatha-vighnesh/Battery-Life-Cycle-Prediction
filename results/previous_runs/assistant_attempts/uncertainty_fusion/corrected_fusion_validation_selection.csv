@@ -1,0 +1,4 @@
+horizon_cycles,elastic_net_weight,cnn_weight,val_RMSE,selection_rule
+10,0.75,0.25,323.66275964686895,ties_to_0.5
+30,0.75,0.25,246.83734342864958,ties_to_0.5
+100,0.75,0.25,127.88240749139285,ties_to_0.5

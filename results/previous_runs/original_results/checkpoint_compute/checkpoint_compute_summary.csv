@@ -1,0 +1,7 @@
+stage,used_so_far_seconds,used_so_far,still_to_run_count,estimated_minutes_each,still_to_run_seconds,still_to_run,projected_total_seconds,projected_total
+Required neural fits,112.509,0h 1m 52.5s,0,0.0,0.0,0h 0m 0.0s,112.509,0h 1m 52.5s
+Development fits,0.0,0h 0m 0.0s,0,0.0,0.0,0h 0m 0.0s,0.0,0h 0m 0.0s
+Classical fitting,218.117,0h 3m 38.1s,0,0.0,0.0,0h 0m 0.0s,218.117,0h 3m 38.1s
+Preprocessing,0.0,0h 0m 0.0s,0,0.0,0.0,0h 0m 0.0s,0.0,0h 0m 0.0s
+Repeated inference / evaluation,0.0,0h 0m 0.0s,0,0.0,0.0,0h 0m 0.0s,0.0,0h 0m 0.0s
+TOTAL,330.625,0h 5m 30.6s,,,0.0,0h 0m 0.0s,330.625,0h 5m 30.6s
