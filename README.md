@@ -1,162 +1,62 @@
-# Team 04 – I3: Battery Early-Life Prediction
+# ENDSEM Battery Cycle-Life Study
 
-## Project overview
+## Project layout
 
-This project investigates whether the cycle life of a lithium-ion battery can be predicted from measurements collected during its early charge and discharge cycles.
+- `data/raw/`: retained extracted CSVs and barcode/channel maps. The original MATLAB struct files are not present.
+- `data/compact/`: merged and partitioned cycle tables. The issued split files and target file at the project root are authoritative and must not be changed.
+- `data/processed/corrected/`: corrected train/validation arrays and fitted preprocessing objects. Final-test arrays are generated once by the locked evaluation workflow and are not inputs to model selection.
+- `data_processing_src/`: source extraction, cleaning, mapping, merging, and split utilities.
+- `notebooks/`: active development notebooks use train/validation data only.
+- `experiments/`: corrected fitting and validation-only analysis scripts. Existing corrected outputs are under `experiments/results/`.
+- `results/previous_runs/`: preserved historical artifacts, including earlier test-scored results. Do not use these to tune or claim corrected performance.
+- `feedback_evidence/`: dated run-log reconciliation, train/validation data evidence, historical filename inventory, readiness report, checklist, and email draft.
 
-The project uses the Severson et al. fast-charging battery dataset. The workflow covers data extraction and preparation, classical machine-learning baselines, deep-learning models, and comparison of prediction results at different early-cycle horizons.
+## Research question and required experiments
 
-The main prediction target is battery cycle life. The project considers three early-life horizons:
+**Research question:** How does early-life capacity-fade information predict cycle life at 10-, 30-, and 100-cycle endpoints, and at the 100-cycle endpoint do alternative neural representations or a validation-only combination improve on the Elastic-Net baseline?
 
-- First 10 cycles
-- First 30 cycles
-- First 100 cycles
+The corrected scope has two core experiments:
 
-## Repository contents
+1. **Horizon comparison:** compare training-selected Elastic Net and no-attention 1-D CNN at endpoints 10, 30, and 100.
+2. **100-cycle architecture comparison:** compare no-attention 1-D CNN, temporal-attention 1-D CNN, and 2-D CNN. Also report the required validation-only weighted fusion of the 1-D CNN and Elastic Net (0.75 / 0.25); no fusion head is fitted.
 
-```text
-.
-├── I3_cell_split.csv
-├── I3_cycle_life_targets.csv
-├── T04_I3_runlog.csv
-│
-├── data_processing_src/
-│   ├── barcode_channel_merge.py
-│   ├── clean_merged_files.py
-│   ├── data_cycles_extraction.ipynb
-│   ├── data_preprocessing.mlx
-│   ├── merge_cycle_files.py
-│   ├── train_test_split.py
-│   ├── update_barcodes.py
-│
-├── notebooks/
-│   ├── all_models_training.ipynb
-│   ├── baselines.ipynb
-│   ├── data_cycles_extraction.ipynb
-│   └── image_preprocessing.ipynb
-│
-└── results/
-    ├── baseline/
-    │   ├── baseline_test_comparison.csv
-    │   ├── elastic_net_metrics.csv
-    │   └── mean_life_metrics.csv
-    │
-    └── deep learning/
-        ├── all_deep_learning_test_metrics.csv
-        └── training_curves/
-            └── model training-curve PNG files
-```
+The 100-cycle attention and fusion analyses are required, not optional. The required neural fits are no-attention 1-D CNN at 10/30/100, 2-D CNN at 100, and temporal-attention 1-D CNN at 100. Their saved run IDs and settings are in `feedback_evidence/current_neural_artifact_evidence.csv` and `feedback_evidence/current_elastic_net_artifact_evidence.csv`.
 
-## Project workflow
+At endpoint `k`, only original cycle IDs `<= k` are eligible. Cycle IDs are not renumbered. A missing cycle 1 remains missing and is represented with missing-value padding; evidence exported from the train/validation tables is in `feedback_evidence/cycle_availability_train_val.csv`. The issued split is 75 training, 24 validation, and 29 test cells; this submission's corrected evidence uses only train and validation content.
 
-### 1. Data processing
+### Limits of claims
 
-The scripts and notebooks in `data_processing_src/` are used for the data preparation workflow:
+- Corrected model selection is validation-only. Final-test scores are computed once after the model and evaluation inputs are content-locked; they must not be used for tuning.
+- Results apply to this fixed cohort, issued split, feature construction, and endpoints; they do not establish causal effects, generalization to other cells/batches, or superiority across datasets.
+- The validation paired bootstrap describes uncertainty on the validation cells only. It is not a test-set confidence interval.
+- Historical test-scored artifacts remain preserved but are not corrected results, and it cannot be reconstructed whether they influenced every earlier decision.
+- The original MATLAB structs are absent, so raw-source interpolation accuracy and some acquisition/processing measurements cannot be independently recovered.
+- During the initial review, a pre-existing generated split-evidence table inadvertently displayed held-out test identifiers and target values. These were not used for modeling, selection, scoring, or the evidence package; no test prediction or metric contents were opened. This access is disclosed in the updated checkpoint report.
 
-- Extract cycle-level information from the MATLAB battery dataset.
-- Update and map battery barcodes and channel identifiers.
-- Merge cycle files from different batches.
-- Clean merged data.
-- Create train, validation and test partitions using the supplied cell split.
+## Safe evidence command
 
-`data_preprocessing.mlx` is a MATLAB Live Script and requires MATLAB to open and run.
-
-### 2. Split and target files
-
-- `I3_cell_split.csv` contains the cell-level partition information.
-- `I3_cycle_life_targets.csv` contains the cycle-life targets.
-- `T04_I3_runlog.csv` records experiment runs.
-
-Use the supplied split and target files consistently across the 10-, 30- and 100-cycle experiments. The target should be taken from the issued target file rather than inferred from a batch-local field.
-
-### 3. Baseline models
-
-The baseline notebook implements the classical reference methods:
-
-- **Mean-Life Predictor:** predicts the mean cycle-life target calculated from the training cells.
-- **Elastic-Net Regression:** uses ΔQ(V) features to predict cycle life.
-
-Baseline results are stored in `results/baseline/`.
-
-### 4. Deep-learning models
-
-The deep-learning notebook contains the model training workflow. The project work includes:
-
-- 1-D CNN for early-cycle sequence/features.
-- 2-D CNN for battery cycle-by-voltage representations.
-- Temporal-attention model.
-- No-attention ablation model.
-- Prediction fusion experiments, where implemented in the training notebook.
-
-The saved metric summary and training-curve images are stored in `results/deep learning/`.
-
-### 5. Evaluation
-
-The project uses the following regression metrics:
-
-- **RMSE (Root Mean Squared Error):** measures the typical magnitude of prediction error in cycle-life units; lower is better.
-- **MAPE (Mean Absolute Percentage Error):** measures average absolute percentage error; lower is better.
-
-Check the experiment notebooks and CSV result files for the exact evaluation conditions and reported values. Results in this repository should be interpreted according to the run log and the project handout protocol.
-
-## Environment setup
-
-Python 3.11 is recommended for the project environment. MATLAB is needed only for the `.mlx` preprocessing script.
-
-Create and activate a virtual environment from the repository root.
-
-### Windows PowerShell
+Run from the repository root:
 
 ```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
+python feedback_evidence/build_feedback_evidence.py
 ```
 
-If PowerShell blocks activation, you can run the environment's Python directly:
+This command reads only the train/validation cycle tables, corrected validation artifacts, run-log metadata, and historical file names/statistics. It does not open test split files, test predictions, test metrics, or test labels; it does not train models or modify the issued split/target files.
+
+The corrected preprocessing, Elastic-Net, neural, fusion, and validation analysis outputs already exist. Do not rerun fitting commands or change model artifacts before final evaluation. The final test run is explicitly separate from model selection. The following commands document the completed procedure; final outputs now exist, so do not rerun them:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+python experiments\lock_final_choices.py
+python experiments\build_final_test_arrays.py
+python experiments\evaluate_final_once.py
 ```
 
-### Launch Jupyter
+The lock script hashes the final model artifacts, preprocessing, source code, and train/validation/test cycle inputs into `experiments/final_choices.lock.json`; it does not require Git. The builder verifies these hashes before generating test arrays. The evaluator verifies them again, refuses to overwrite an existing final evaluation or final runlog, and writes its separate final runlog while appending the same scored rows to the primary runlog. This procedure completed on 22 November 2026; final outputs already exist, so do not rerun the commands or tune based on test results. The final paired-bootstrap script is a separate optional analysis and has not been run.
 
-```powershell
-jupyter lab
-```
+## Run logs and historical results
 
-Open the notebooks under `notebooks/` and run them in the order required by their data dependencies.
+The locked final evaluation completed once on 22 November 2026 and scored 12 model/horizon combinations on 29 held-out cells. Its rows are in `experiments/results/run_logs/T04_I3_final_test_runlog.csv` and were appended with `test_scored=yes` to both `experiments/results/run_logs/T04_I3_runlog.csv` and the root `T04_I3_runlog.csv`, preserving all prior rows. The root and nested primary logs had different historical rows and were not reconciled; only the 12 final run IDs were mirrored between them. The final metrics and interpretation are in `experiments/results/model_experiments_report.md`. The dated supplement and reconciliation distinguish the 18 November final fit IDs from earlier superseded candidate rows and retain their original `test_scored` values.
 
-## Data availability and paths
+The historical filename/stat inventory is `feedback_evidence/historical_test_output_inventory.csv`. Historical artifact contents were not opened for this inventory. Nineteen dated historical run IDs are explicitly marked test-scored; the legacy filled log also contains 69 artifact-level `test_scored=True` entries without recoverable scoring dates or unique run provenance.
 
-The repository structure shown here contains the processing code, notebooks, split/target protocol files and selected result summaries. The original MATLAB dataset and large extracted or processed datasets are not included in this repository.
-
-Before running the complete pipeline:
-
-1. Obtain the authorized source dataset.
-2. Place the source files in your local data directory.
-3. Review the input and output paths in the processing scripts and notebooks.
-4. Run the extraction and preprocessing stages before model training.
-
-The exact local paths may need to be changed for your machine. Do not commit private data, credentials, large generated arrays or model checkpoints.
-
-## Reproducibility notes
-
-- Keep the supplied cell-level split fixed across experiment horizons.
-- Fit preprocessing transformations using training data only, then apply the fitted transformations to validation and test data.
-- Do not use test results to select hyperparameters or model settings.
-- Record each fit in `T04_I3_runlog.csv` using the required run-log format.
-- Report any test evaluation that was performed before the final checkpoint honestly; do not describe an already-scored test set as unscored.
-- Record the software environment, random seed, hardware and execution details where required by the project handout.
-
-## Team and course
-
-- **Team:** 04 – I3
-- **Course:** 22AIE304 – Deep Learning
-- **Project:** Battery Early-Life Prediction
-
-## Notes
-
-This README describes the repository layout supplied for the checkpoint. It does not claim that every experiment has completed successfully. Refer to the notebooks, run log and result files for the actual implementation status and experimental evidence.
+See `feedback_evidence/updated_checkpoint_report.md` for the item-by-item checklist, remaining external evidence requests, readiness details, compute-time reconciliation, and email draft.

@@ -3,6 +3,8 @@
 **Checkpoint date:** 18 November 2026  
 **Project state:** Corrected train/validation artifacts and documentation are prepared for manual review and Git submission. No Git operation, new fit, test prediction, or test scoring was performed. During the initial review, a pre-existing generated split-evidence table unexpectedly displayed test identifiers and target values; that information was not used for modeling, selection, scoring, or this evidence package. No historical test-prediction or test-metric file contents were opened. This inadvertent access is disclosed here rather than represented as no test access.
 
+**Status note:** The findings below describe the project as of 18 November. The dated addendum at the end records the later no-Git content lock and final test evaluation.
+
 ## Executive status
 
 | Feedback area | Status | Outcome |
@@ -24,7 +26,7 @@
 
 Only original cycle IDs `<= k` are used at endpoint `k`; IDs are never shifted or renumbered. In the 99 available train/validation cells, cycle 1 is absent in 24 training cells and 8 validation cells; absent observations remain padded/missing. The official split and target files were not edited.
 
-Claims are limited to validation performance on this fixed cohort and split. There is no corrected test result in this hand-in. Validation bootstrap intervals are not test-set intervals and do not establish causal effects, cross-dataset generalization, or universal model superiority.
+At the 18 November checkpoint, claims were limited to validation performance and no corrected test result was included. The later final test results and their limitations are documented in the 22 November addendum. Validation bootstrap intervals remain validation-only and do not establish causal effects, cross-dataset generalization, or universal model superiority.
 
 ## Corrected runs and saved outputs
 
@@ -84,7 +86,7 @@ The full 35-item mapping, with implementation, evidence path, and status for eac
 | 6 | SOLVED | Existing real-component smoke-test evidence retained; no rerun performed. |
 | 7 | SOLVED | Corrected outputs linked; historical test-named files now inventoried. |
 | 8 | SOLVED | Historical test-scoring cells guarded; final bootstrap notebook code removed. |
-| 9 | BLOCKED | Final test lock/evaluation not performed; no Git metadata and test work prohibited. |
+| 9 | SOLVED (22 Nov) | Final test was run once under the SHA-256 content lock without Git; see the dated addendum and final metrics. |
 | 10 | SOLVED | Cycle-number filtering and original numbering documented with per-cell evidence. |
 | 11 | SOLVED | Per-cell cycle IDs/counts exported for all train/validation horizons. |
 | 12 | SOLVED | Existing corrected Elastic-Net feature implementation retained. |
@@ -122,8 +124,18 @@ No further implementation is possible without external evidence or input for:
 4. Original MATLAB struct files and acquisition/transfer, parsing, compaction, and temporary-disk measurements if those values are required.
 5. Historical execution environment/package lock, actual hardware model, actual thread count, and corrected-run peak-memory measurements.
 6. Original Week-1, proposal, and baseline run records, and any decision log establishing whether earlier test results informed choices.
-7. Confirmation/approval for any future final test evaluation after the student manually creates the required lock and commit.
+7. (Resolved 22 November) Final test evaluation was completed under the SHA-256 content lock; no Git commit was required.
 
 ## Ready-to-send email
 
-The draft is in `final_feedback_email_draft.txt`. It summarizes the corrections, attached evidence, limitations, and the remaining external requests without claiming a corrected test result.
+The draft is in `final_feedback_email_draft.txt`. It summarizes the corrections, attached evidence, limitations, and the remaining external requests without claiming a corrected test result as of the 18 November checkpoint.
+
+## 22 November 2026 addendum: final test evaluation
+
+After the dated checkpoint above, the final choices were locked with a SHA-256 content manifest rather than Git. The final lock ID is `ea61e062ada78cb15092a9d9edab152bb69db6822946b2847ce8ead5d83fc2a1`; it covers 42 source, model, preprocessing, split-input, and generated-array files. No model architecture, weights, or fit was changed.
+
+The locked evaluator scored the 29 held-out cells once for 12 model/horizon combinations. The separate `experiments/results/run_logs/T04_I3_final_test_runlog.csv` was created, and its 12 rows marked `test_scored=yes` were appended to both the nested runlog and root `T04_I3_runlog.csv`; all pre-existing rows were preserved. The two primary-log copies had differing historical rows and were not reconciled beyond mirroring these final run IDs.
+
+Key final test RMSEs (cycles): no-attention CNN 241.029 at 10 cycles and 185.143 at 30; at 100 cycles, Elastic-Net 152.436, temporal attention 177.847, fusion 257.514, no-attention CNN 335.965, 2-D CNN 408.860, and mean-life 338.712. The validation-selected 0.75/0.25 fusion did not outperform Elastic-Net on test. Full MAE, RMSE, MAPE, R², and model-by-horizon results are in `experiments/results/final_test/final_test_metrics.csv` and interpreted in `experiments/results/model_experiments_report.md`.
+
+The first evaluator attempt halted on an Elastic-Net input-shape error before writing predictions or metrics. The scorer was corrected to use the locked five-feature Elastic-Net representation, the content lock was refreshed before any score artifacts existed, and the final run then completed. No model tuning followed. The runlog marks `test_had_been_inspected_before_final_evaluation=True`, reflecting the previously disclosed display of test identifiers and target values; therefore these results should not be characterized as a completely blind evaluation. The optional final paired bootstrap remains unrun.

@@ -16,6 +16,7 @@ from config import (
 )
 from final_lock import verify_final_lock
 from neural_models import build_model
+from run_logging import append_runlog
 
 
 FINAL_TEST_ROOT = PROJECT_ROOT / "experiments" / "results" / "final_test"
@@ -34,12 +35,13 @@ def load_test(horizon):
             "delta": arrays["delta"].astype(np.float32),
             "summary": arrays["summary"].astype(np.float32),
             "image": arrays["image"].astype(np.float32),
+            "elastic_features": arrays["elastic_features"].astype(np.float32),
             "y": arrays["y"].astype(np.float32).reshape(-1),
             "ids": arrays["ids"].astype(str),
         }
 
 
-def metric_row(model_name, horizon, ids, y, prediction, scored_at, commit):
+def metric_row(model_name, horizon, ids, y, prediction, scored_at, lock_id):
     return {
         "model": model_name,
         "horizon_cycles": horizon,
@@ -49,7 +51,7 @@ def metric_row(model_name, horizon, ids, y, prediction, scored_at, commit):
         "MAPE_percent": float(np.mean(np.abs((y - prediction) / y)) * 100),
         "R2": float(r2_score(y, prediction)),
         "scored_at": scored_at,
-        "commit": commit,
+        "lock_id": lock_id,
         "test_had_been_inspected_before_final_evaluation": True,
     }
 
@@ -121,10 +123,15 @@ def historical_rows():
 
 
 def main():
-    commit, manifest = verify_final_lock()
+    lock_id, manifest = verify_final_lock()
     if FINAL_TEST_ROOT.exists() and any(FINAL_TEST_ROOT.iterdir()):
         raise FileExistsError(
             f"Final test evaluation already exists; refusing to score again: {FINAL_TEST_ROOT}"
+        )
+    final_runlog_path = RUN_LOG_ROOT / "T04_I3_final_test_runlog.csv"
+    if final_runlog_path.exists():
+        raise FileExistsError(
+            f"Final test runlog already exists; refusing to overwrite it: {final_runlog_path}"
         )
     if not TEST_ARRAYS.is_dir():
         raise FileNotFoundError("Final test arrays are absent; run the gated builder first.")
@@ -148,7 +155,9 @@ def main():
         candidates = [("Mean-life", "mean_life", mean_prediction)]
 
         enet = joblib.load(ELASTIC_NET_RESULTS_ROOT / f"elastic_net_{horizon}.joblib")
-        enet_prediction = np.exp(np.clip(enet.predict(data["delta"]), -20, 20))
+        enet_prediction = np.exp(
+            np.clip(enet.predict(data["elastic_features"]), -20, 20)
+        )
         candidates.append(("Elastic-Net", "elastic_net", enet_prediction))
 
         no_attention = predict_neural("no_attention", horizon, data)
@@ -173,15 +182,15 @@ def main():
             if len(prediction) != len(y) or not np.isfinite(prediction).all():
                 raise ValueError(f"Invalid test predictions for {name}/{horizon}.")
             save_prediction(slug, horizon, ids, y, prediction)
-            rows.append(metric_row(name, horizon, ids, y, prediction, scored_at, commit))
+            rows.append(metric_row(name, horizon, ids, y, prediction, scored_at, lock_id))
             run_log.append({
                 "run_id": str(uuid.uuid4()),
                 "date": scored_at,
-                "commit": commit,
+                "lock_id": lock_id,
                 "component": name,
                 "condition": f"horizon={horizon};locked_final_evaluation",
                 "elapsed_s": "",
-                "test_scored": True,
+                "test_scored": "yes",
                 "test_had_been_inspected_before_final_evaluation": True,
             })
 
@@ -196,9 +205,8 @@ def main():
         FINAL_TEST_ROOT / "historical_vs_final_test_report.csv", index=False
     )
     RUN_LOG_ROOT.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame(run_log).to_csv(
-        RUN_LOG_ROOT / "T04_I3_final_test_runlog.csv", index=False
-    )
+    pd.DataFrame(run_log).to_csv(final_runlog_path, index=False)
+    append_runlog(run_log)
     print(final_metrics[["model", "horizon_cycles", "MAE", "RMSE"]].to_string(index=False))
     print("Final test scoring completed once. Do not tune afterward.")
 

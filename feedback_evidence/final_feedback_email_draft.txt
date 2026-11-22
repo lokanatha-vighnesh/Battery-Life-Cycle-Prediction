@@ -1,14 +1,14 @@
-Subject: Team 04 – I3 feedback checkpoint corrections and evidence
+Subject: Team 04 – I3 checkpoint corrections and final test evaluation
 
 Dear Instructor,
 
-We have prepared the 18 November feedback corrections for Team 04 – I3. The README now defines the research question, two core experiments, required 100-cycle attention/fusion analyses, horizon endpoints, and limits of the claims. Archived notebook labels are corrected, and notebook cells that could score or inspect test data have been disabled. The corrected run-log supplement preserves the original test-scoring flags and distinguishes the final corrected runs from superseded runs.
+The corrected study and one-time final test evaluation for Team 04 – I3 are complete. The model architectures, weights, and fits were not changed. The final choices and 29 test-array inputs were protected by SHA-256 content lock `ea61e062ada78cb15092a9d9edab152bb69db6822946b2847ce8ead5d83fc2a1`; Git was not used.
 
-The attached evidence includes the updated checkpoint report and item-by-item checklist; corrected run-log and compute-time tables; train/validation cycle-ID and voltage-grid checks; corrected 2-D CNN reference-run details; readiness and historical-result inventories; and environment/version provenance.
+The final evaluation scored 12 model/horizon combinations on 29 held-out cells. The no-attention CNN had the lowest test RMSE at 10 and 30 cycles (241.029 and 185.143 cycles). At 100 cycles, Elastic-Net had the lowest RMSE (152.436 cycles), followed by temporal attention (177.847); the validation-selected 0.75/0.25 CNN/Elastic-Net fusion scored 257.514. Full metrics and interpretation are attached.
 
-No corrected test predictions, scores, or test bootstrap were produced. The historical test-output inventory records filenames and filesystem metadata only; historical result contents were not opened. I also need to disclose that, during initial workspace review, a pre-existing generated split-evidence table inadvertently displayed held-out test identifiers and target values. That information was not used for modeling, selection, scoring, or the evidence package, and no test prediction or metric contents were opened. Please advise if any additional protocol documentation is required for this accidental display.
+I need to disclose that, during initial workspace review, a pre-existing generated split-evidence table inadvertently displayed held-out test identifiers and target values. The test-scoring rows consequently record `test_had_been_inspected_before_final_evaluation=True`; these results should not be characterized as a completely blind evaluation. An initial evaluator attempt also stopped on a feature-shape mismatch before writing predictions or metrics. The evaluation code was corrected to use the saved Elastic-Net engineered features, the lock was refreshed before any score artifacts existed, and the final run completed. No model tuning followed the test results. The optional paired test bootstrap has not been run.
 
-Some evidence remains unavailable and is labeled accordingly: source MATLAB struct and transfer records, parsing/compaction and peak temporary-storage measurements, the two instructor-flagged cell IDs, named component owners and independent reviewers, historically used package versions, hardware/peak-memory details not logged for the corrected reference run, and the missing Week-1/proposal/baseline run provenance. The workspace has no Git metadata; I will handle Git submission manually. No final test evaluation is included.
+Some evidence remains unavailable and is labeled accordingly: source MATLAB struct and transfer records, parsing/compaction and peak temporary-storage measurements, the two instructor-flagged cell IDs, named component owners and independent reviewers, historically used package versions, hardware/peak-memory details not logged for the corrected reference run, and the missing Week-1/proposal/baseline run provenance.
 
 Please confirm the two flagged cell IDs and provide the component owner and independent reviewer names if those assignments are required in the submitted report. If original acquisition files or missing historical run logs are available, I can incorporate them without changing the issued split or targets.
 
@@ -16,6 +16,10 @@ Attachments:
 - feedback_evidence/updated_checkpoint_report.md
 - feedback_evidence/submission_checklist.csv
 - feedback_evidence/runlog_reconciliation_supplement_2026-11-18.csv
+- experiments/results/model_experiments_report.md
+- experiments/results/final_test/final_test_metrics.csv
+- experiments/results/run_logs/T04_I3_final_test_runlog.csv
+- experiments/final_choices.lock.json
 - feedback_evidence/compute_time_reconciliation.csv
 - feedback_evidence/cycle_availability_train_val.csv
 - feedback_evidence/voltage_grid_resampling_checks_train_val.csv
